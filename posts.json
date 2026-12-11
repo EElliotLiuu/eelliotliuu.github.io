@@ -1,0 +1,21 @@
+---
+layout: null
+---
+{
+  "categories": {{ site.note_categories | jsonify }},
+  "posts": [
+    {% for post in site.posts %}
+    {
+      "id": {{ post.slug | jsonify }},
+      "title": {{ post.title | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "category": {{ post.categories | first | jsonify }},
+      "lead": {{ post.summary | default: "" | jsonify }},
+      "html": {{ post.content | jsonify }},
+      "sample": {% if post.sample %}true{% else %}false{% endif %},
+      "tags": {{ post.tags | jsonify }},
+      "series": {{ post.series | default: "" | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

@@ -1,0 +1,25 @@
+title: 未定稿
+url: https://eelliotliuu.github.io
+timezone: Asia/Shanghai
+markdown: kramdown
+kramdown:
+  input: GFM
+future: true
+permalink: /notes/:title/
+
+note_categories:
+  - 学习
+  - 生活
+  - 美食
+  - 旅行
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - templates
